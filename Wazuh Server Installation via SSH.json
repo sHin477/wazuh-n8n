@@ -89,6 +89,17 @@
           "name": "VM 110"
         }
       }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -48
+      ],
+      "id": "bd17b48c-729b-4129-8b6a-f883ff602422",
+      "name": "When clicking ‘Execute workflow’"
     }
   ],
   "pinData": {},
@@ -120,6 +131,17 @@
         [
           {
             "node": "5. Pobranie loginu i hasła z Wazuh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "1. Update & Upgrade",
             "type": "main",
             "index": 0
           }
