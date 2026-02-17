@@ -1,0 +1,139 @@
+{
+  "name": "My workflow 11",
+  "nodes": [
+    {
+      "parameters": {
+        "command": "echo '=== PRZYGOTOWANIE SYSTEMU ===' && export DEBIAN_FRONTEND=noninteractive && apt-get update -y 2>&1 | tail -5 && apt-get install -y curl wget gnupg apt-transport-https lsb-release ca-certificates 2>&1 | tail -10 && echo 'DEPS_INSTALLED: OK'"
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        -48
+      ],
+      "id": "66a326b4-000e-43cf-b461-07b6b1615e0a",
+      "name": "1. Update & Upgrade",
+      "credentials": {
+        "sshPassword": {
+          "id": "m4lC9M1UZxDjUGo7",
+          "name": "VM 110"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "id": "5c24cfa8-b8a1-4ab9-91a7-a51630ec5309",
+      "name": "2. Czekaj na aktualizacje (10s)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -176,
+        -48
+      ],
+      "webhookId": "90bc06e6-d7fa-4700-9761-2af434b8893d"
+    },
+    {
+      "parameters": {
+        "content": "## 🛡️ Wazuh - Instalacja All-in-One\n\n**Credential:** VM 110\n**Wazuh:** 4.7 (all-in-one)\n\nWorkflow instaluje:\n- Wazuh Manager\n- Wazuh Indexer\n- Wazuh Dashboard\n\n⚠️ Czas instalacji: ~15-20 min\n\nLogin: https://Twoje-IP/app/login",
+        "height": 312,
+        "width": 432,
+        "color": 5
+      },
+      "id": "e7f40cf0-0f7a-442a-97f2-58a611fb3dc7",
+      "name": "Info",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "command": "tar -axf wazuh-install-files.tar wazuh-install-files/wazuh-passwords.txt -O | grep -P \"\\'admin\\'\" -A 1",
+        "cwd": "/root"
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -48
+      ],
+      "id": "5f6aa7ab-5e43-4550-89b1-126c07401c16",
+      "name": "5. Pobranie loginu i hasła z Wazuh",
+      "credentials": {
+        "sshPassword": {
+          "id": "m4lC9M1UZxDjUGo7",
+          "name": "VM 110"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "command": "curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh && bash ./wazuh-install.sh -a",
+        "cwd": "/root"
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        32,
+        -48
+      ],
+      "id": "1f968ff1-51f0-46d9-a19f-e2720e24e4e6",
+      "name": "3. Pobierz Wazuh Installer (all-in-one)",
+      "credentials": {
+        "sshPassword": {
+          "id": "m4lC9M1UZxDjUGo7",
+          "name": "VM 110"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "1. Update & Upgrade": {
+      "main": [
+        [
+          {
+            "node": "2. Czekaj na aktualizacje (10s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Czekaj na aktualizacje (10s)": {
+      "main": [
+        [
+          {
+            "node": "3. Pobierz Wazuh Installer (all-in-one)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Pobierz Wazuh Installer (all-in-one)": {
+      "main": [
+        [
+          {
+            "node": "5. Pobranie loginu i hasła z Wazuh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "",
+  "meta": {
+    "instanceId": "eafe2bbd986238e59814b283c70b7d1fbe21985157b8fc2e91846a1f8d4dd92a"
+  },
+  "tags": []
+}
